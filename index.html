@@ -258,7 +258,9 @@
 
 <script>
 const URL_AS = "https://script.google.com/macros/s/AKfycbx80ftpelhiD9hxSTsC4SUhIkN7jPBskWe0O_gty6umYTjY6YEK5HxZDi61BySs_hJ0/exec";
-const TRIM_VISIBLES = ["4° Trimestre"];   // trimestres que ve la unidad; agrega aquí el siguiente cuando abra
+const _t = (new URLSearchParams(location.search).get('t') || '').trim().toLowerCase();
+const TRIM_VISIBLES = _t === 'todos' ? ["1° Trimestre", "2° Trimestre", "3° Trimestre", "4° Trimestre"]
+                    : /^[1-4]$/.test(_t) ? [_t + "° Trimestre"] : ["4° Trimestre"];
 
 let USR = "", PWD = "", UNIDAD = "", TRIM_ACT = "", QNA_ACT = "";
 let HAS_TRIM = false; // true si hay más de un trimestre
